@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>しおり</title></head>
+<body style="font:16px/1.7 sans-serif;padding:32px 20px"><p id="m">読み込んでいます。</p>
+<script type="module">
+try{
+  const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  const h=location.hash.slice(1).replace(/-/g,"+").replace(/_/g,"/");
+  if(!h)throw 0;
+  const k=await crypto.subtle.importKey("raw",b(h),"AES-GCM",false,["decrypt"]);
+  const d=b((await(await fetch("data.txt",{cache:"no-cache"})).text()).trim());
+  const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:d.slice(0,12)},k,d.slice(12)));
+  document.open();document.write(t);document.close();
+}catch{document.getElementById("m").textContent="このページは専用のリンクから開いてください。"}
+</script></body></html>
